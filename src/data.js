@@ -170,6 +170,19 @@ export const appServices = [
                     'March Exception: Tax deducted for the month of March must be deposited on or before April 30th.'
                 ],
                 docs: ['Vendor Invoices with Valid PAN', 'ITNS 281 Paid Challan Receipts', 'Bank Payment Proofs'],
+                blocks: [
+                    {
+                        title: 'Documents & Details Required for Registration / Onboarding',
+                        icon: 'fa-solid fa-folder-open',
+                        items: [
+                            'TAN (Tax Deduction and Collection Account Number) Allotment Letter',
+                            'Company PAN Card & Incorporation / Registration Certificate',
+                            'TRACES Portal Login Credentials & Authorized Signatory Digital Signature (DSC)',
+                            'Income Tax e-Filing Portal Login Credentials (Reporting Entity / TAN Login)',
+                            'Authorized Person Details (Name, Designation, PAN, Aadhaar, Mobile, Email)'
+                        ]
+                    }
+                ],
                 statute: 'Section 393 IT Act 2025 & Rule 215 IT Rules 2026.'
             },
             {
@@ -251,6 +264,32 @@ export const appServices = [
                     'Uploading file on Unified Portal and paying TRRN challan by 15th of the month.'
                 ],
                 docs: ['Monthly Salary Sheet', 'UAN Master List', 'Aadhaar & PAN Seeding Verification'],
+                blocks: [
+                    {
+                        title: 'Importance & Benefits of Registration & Compliance',
+                        icon: 'fa-solid fa-shield-halved',
+                        items: [
+                            'Mandatory compliance for establishments employing 20 or more persons (voluntary below 20).',
+                            'Builds long-term retirement corpus, pension (EPS), and EDLI life insurance for employees.',
+                            'Protects employers from 12% p.a. statutory interest and up to 100% damages for late payment.',
+                            'Allows employer EPF contributions to be claimed as a valid business expense under Income Tax.',
+                            'Enhances employee retention and employer credibility during due diligence.'
+                        ]
+                    },
+                    {
+                        title: 'Documents & Details Required for Registration / Onboarding',
+                        icon: 'fa-solid fa-folder-open',
+                        items: [
+                            'Company PAN Card & Certificate of Incorporation / Partnership Deed / Shop Act License',
+                            'Registered Office Address Proof (Electricity Bill, Rent Agreement, Property Tax Receipt)',
+                            'Company Bank Account Cancelled Cheque & Bank Statement',
+                            'GST Registration Certificate & MSME Udyam Certificate (if available)',
+                            'List of Directors / Partners with PAN, Aadhaar, Address, and Contact Details',
+                            'Employee Count Details & Date of Reaching 20 Employees',
+                            'Class-3 Digital Signature Certificate (DSC) of Authorized Signatory'
+                        ]
+                    }
+                ],
                 statute: 'Employees Provident Funds & Miscellaneous Provisions Act 1952 (Revised Wage Ceiling ₹25,000).'
             }
         ]
@@ -262,6 +301,31 @@ export const appServices = [
         category: 'Indirect Taxation',
         badge: 'GSTR-1, 3B & 2B Recon',
         overview: 'GST registration, GSTR-1 outward filing, GSTR-3B tax payment, 100% GSTR-2B Input Tax Credit reconciliation, GSTR-9 annual returns, and LUT filing.',
+        blocks: [
+            {
+                title: 'Importance & Benefits of Registration & Compliance',
+                icon: 'fa-solid fa-shield-halved',
+                items: [
+                    'Legally authorizes collection of GST and passing on of Input Tax Credit (ITC) to B2B clients.',
+                    'Prevents working capital blockage by claiming 100% eligible ITC matched with GSTR-2B.',
+                    'Avoids Rs. 50/day late fees, 18% p.a. interest, and automated GSTIN suspension.',
+                    'Enables seamless interstate supply, e-commerce selling, and zero-rated exports under LUT.',
+                    'Protects against Rule 86B restrictions and automated DRC-01B / DRC-01C mismatch notices.'
+                ]
+            },
+            {
+                title: 'Documents & Details Required for Registration / Onboarding',
+                icon: 'fa-solid fa-folder-open',
+                items: [
+                    'PAN Card of Business / Proprietor / Company / LLP',
+                    'Certificate of Incorporation / Partnership Deed / Registration Proof',
+                    'Promoters / Directors / Partners KYC (PAN, Aadhaar, Passport-size Photo, Mobile, Email)',
+                    'Principal Place of Business Address Proof (Electricity Bill / Property Tax Receipt + Rent Agreement + Owner NOC)',
+                    'Bank Account Proof (Cancelled Cheque / Bank Statement / Passbook first page)',
+                    'Letter of Authorization / Board Resolution & DSC (for Companies & LLPs)'
+                ]
+            }
+        ],
         subservices: [
             {
                 id: 'gst-filings',
@@ -320,6 +384,31 @@ export const appServices = [
                     'Uploading monthly return on ESIC portal and paying challan by 15th.'
                 ],
                 docs: ['Monthly Salary Sheet'],
+                blocks: [
+                    {
+                        title: 'Importance & Benefits of Registration & Compliance',
+                        icon: 'fa-solid fa-shield-halved',
+                        items: [
+                            'Mandatory statutory compliance for establishments with 10 or more employees earning up to Rs. 21,000/month.',
+                            'Provides comprehensive medical, sickness, maternity, disability, and dependent benefits to workers.',
+                            "Shields employers from direct financial liability under the Workmen's Compensation Act.",
+                            'Avoids 12% p.a. statutory interest and damages for delayed monthly contributions.',
+                            'Ensures uninterrupted compliance for factory licenses, labour inspections, and principal employer audits.'
+                        ]
+                    },
+                    {
+                        title: 'Documents & Details Required for Registration / Onboarding',
+                        icon: 'fa-solid fa-folder-open',
+                        items: [
+                            'Company PAN Card & Certificate of Incorporation / Shop & Establishment / Factory License',
+                            'Registered Office Address Proof (Electricity Bill, Rent Agreement, Property Tax Receipt)',
+                            'Company Bank Account Cancelled Cheque & Bank Statement',
+                            'GST Registration Certificate',
+                            'List of Directors / Partners with PAN, Aadhaar, Residential Address, and Contact Details',
+                            'Employee List (Minimum 10 employees) with Salary Details & Date of Joining'
+                        ]
+                    }
+                ],
                 statute: 'Employees State Insurance Act 1948.'
             }
         ]

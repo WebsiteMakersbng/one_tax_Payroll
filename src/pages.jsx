@@ -6,6 +6,28 @@ import { Breadcrumb, Eyebrow, Reveal, TaxBars, wrap } from "./ui";
 
 /* ---------- Service detail ---------- */
 
+function InfoBlocks({ blocks }) {
+  return blocks.map((block) => (
+    <section key={block.title} className="mt-8">
+      <h3 className="mb-4 flex items-start gap-2 text-xs font-black tracking-widest text-green-600 uppercase">
+        <i className={`${block.icon} mt-0.5`} />
+        {block.title}
+      </h3>
+      <ol>
+        {block.items.map((item, i) => (
+          <Reveal key={item} delay={i * 0.05}>
+            <li className="relative flex items-start gap-3 pb-3 sm:gap-4 sm:pb-4">
+              {i < block.items.length - 1 && <span className="absolute top-9 bottom-0 left-[1.125rem] w-1 -translate-x-1/2 rounded bg-green-200 sm:top-10 sm:left-[1.25rem]" />}
+              <span className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-green-500 text-sm font-black text-white shadow-[0_3px_0_var(--color-green-700)] sm:h-10 sm:w-10 sm:text-base">{i + 1}</span>
+              <p className="card min-w-0 flex-1 p-3.5 text-sm leading-relaxed font-semibold sm:p-4 sm:text-base">{item}</p>
+            </li>
+          </Reveal>
+        ))}
+      </ol>
+    </section>
+  ));
+}
+
 export function ServicePage({ service, onQuote, onConsult }) {
   return (
     <div className={`${wrap} py-8`}>
@@ -23,6 +45,8 @@ export function ServicePage({ service, onQuote, onConsult }) {
         </div>
       </div>
 
+      {service.blocks && <InfoBlocks blocks={service.blocks} />}
+
       {service.subservices.map((sub) => (
         <section key={sub.id} className="mt-12">
           <Reveal>
@@ -30,6 +54,7 @@ export function ServicePage({ service, onQuote, onConsult }) {
             <h2 className="mt-3 text-2xl leading-tight font-black sm:text-3xl">{sub.title}</h2>
             <p className="mt-2 max-w-3xl leading-relaxed text-navy-600">{sub.description}</p>
           </Reveal>
+          {sub.blocks && <InfoBlocks blocks={sub.blocks} />}
           <div className="mt-6 grid gap-6 lg:grid-cols-[2fr_1fr]">
             <div>
               <h3 className="mb-4 text-xs font-black tracking-widest text-green-600 uppercase"><i className="fa-solid fa-list-check mr-1" /> Standard Operating Procedure & Workflow</h3>

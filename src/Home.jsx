@@ -6,7 +6,8 @@ import { CoinMascot } from "./Mascot";
 import { computeTax } from "./tax";
 import { Backdrop, Reveal, spring, TaxBars, wrap } from "./ui";
 
-const DATES = MONTH.filter((m) => m.day).map((m) => m.day);
+const DATES = ["7", "11", "13", "15", "20", "22"];
+const ordinal = (n) => n + (["11", "12", "13"].includes(n) ? "th" : { 1: "st", 2: "nd", 3: "rd" }[n.at(-1)] ?? "th");
 const DOTS = { backgroundImage: "radial-gradient(rgb(255 255 255 / 0.08) 1.5px, transparent 1.5px)", backgroundSize: "24px 24px" };
 const shortTitle = (s) => s.title.split(" (")[0];
 const DAYS = MONTH.map((m) => Number(m.day ?? 30));
@@ -114,15 +115,15 @@ function Hero({ onQuote, onConsult }) {
                 {/* nowrap keeps the comma from starting the next line */}
                 <span className="whitespace-nowrap">
                   <span className="relative inline-block">
-                    {d}th
+                    {ordinal(d)}
                     <svg viewBox="0 0 100 12" preserveAspectRatio="none" fill="none" aria-hidden="true" className="absolute -bottom-[0.06em] left-0 h-[0.16em] w-full overflow-visible">
                       <motion.path d="M2 8 Q 28 1 52 6 T 98 4" vectorEffect="non-scaling-stroke" strokeWidth="4" strokeLinecap="round" className="stroke-green-400"
                         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.35, delay: 0.5 + i * 0.3, ease: "easeOut" }} />
                     </svg>
                   </span>
-                  {d !== "15" && ","}
+                  {d !== "20" && ","}
                 </span>
-                {d === "15" ? " and " : " "}
+                {d === "20" ? " and " : " "}
               </Fragment>
             ))}
             filed on time.

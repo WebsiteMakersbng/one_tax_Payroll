@@ -158,9 +158,6 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="bg-green-500 px-4 py-1.5 text-center text-xs font-bold text-navy-950 sm:text-sm">
-        Tax Year 2026-27 is live: IT Act 2025 Forms 130-133, Sec 392/393/394 and the ₹25,000 EPFO wage cap
-      </div>
       <Header current={`#/${page || ""}`} onQuote={actions.onQuote} />
       <motion.main key={key} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }} className="min-h-[70vh] overflow-x-clip">
         {view}

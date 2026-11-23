@@ -75,7 +75,22 @@ export function ServicePage({ service, onQuote, onConsult }) {
                 <h3 className="mb-3 text-xs font-black tracking-widest text-navy-700 uppercase"><i className="fa-solid fa-folder-open mr-1 text-green-500" /> Required Documents Checklist</h3>
                 <ul className="space-y-2 text-sm font-semibold">
                   {sub.docs.map((doc) => (
-                    <li key={doc} className="flex items-start gap-2"><i className="fa-solid fa-circle-check mt-0.5 text-green-500" />{doc}</li>
+                    <li key={doc.title ?? doc} className="flex items-start gap-2">
+                      <i className="fa-solid fa-circle-check mt-0.5 text-green-500" />
+                      {typeof doc === "string" ? doc : (
+                        <div>
+                          <span className="font-bold">{doc.title}</span>
+                          <ul className="mt-2 space-y-2">
+                            {doc.items.map((item) => (
+                              <li key={item} className="flex items-start gap-2">
+                                <i className="fa-solid fa-circle-check mt-0.5 shrink-0 text-green-500" aria-hidden="true" />
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -87,6 +102,7 @@ export function ServicePage({ service, onQuote, onConsult }) {
           </div>
         </section>
       ))}
+      {service.closingBlocks && <InfoBlocks blocks={service.closingBlocks} />}
     </div>
   );
 }

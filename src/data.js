@@ -226,6 +226,18 @@ export const appServices = [
         category: 'Direct Taxation',
         badge: 'IT Act 2025 Slabs',
         overview: 'Filing ITR-1 through ITR-7 for Tax Year 2026-27 (AY 2027-28), evaluating Sec 115BAC New Tax Regime (₹0-4L Nil, 4-8L 5%, 8-12L 10%, 12-16L 15%, 16-20L 20%, 20-24L 25%, >24L 30%), ₹75k Standard Deduction, Sec 87A rebate, Sec 43B(h) MSME compliance, and capital gains revisions.',
+        closingBlocks: [
+            {
+                title: 'Latest 2026 Statutory Rules & Regulatory Updates',
+                icon: 'fa-solid fa-gavel',
+                items: [
+                    "Income-tax Act, 2025 Enforcement: Effective April 1, 2026, introducing 'Tax Year' in place of Assessment Year and simplified section numbering.",
+                    'Default New Tax Regime: Enhanced tax slabs with zero tax up to Rs. 12 Lakh (with rebate) for resident individuals and Rs. 75,000 standard deduction for salaried employees.',
+                    'Mandatory AIS Reconciliation: Automated mismatch notices trigger if reported income differs from AIS/TIS high-value transaction feeds.',
+                    'Updated Return (ITR-U) Window: Extended up to 48 months from the end of the relevant tax year with applicable additional tax.'
+                ]
+            }
+        ],
         subservices: [
             {
                 id: 'itr-filing',
@@ -477,7 +489,22 @@ export const appServices = [
                     'Filing Form TM-A online to secure legal rights to ™ symbol.',
                     'Drafting legal response to Section 9 & Section 11 examination reports.'
                 ],
-                docs: ['Logo JPG Artwork', 'Form TM-48 Power of Attorney', 'Udyam Certificate (50% Fee Waiver)'],
+                docs: [
+                    'Logo JPG Artwork',
+                    'Form TM-48 Power of Attorney',
+                    'Udyam Certificate (50% Fee Waiver)',
+                    {
+                        title: 'Documents & Details Required for Registration / Onboarding',
+                        items: [
+                            'Applicant Details (Name, Nationality, Address of Individual / Startup / Company / LLP)',
+                            'Brand Name / Wordmark & High-Resolution Logo Image (JPEG/PNG format)',
+                            'Description of Goods or Services & Applicable Nice Classification (Classes 1 to 45)',
+                            'Signed Power of Attorney (Form TM-48) on Rs. 100/500 Non-Judicial Stamp Paper',
+                            'User Affidavit & Prior Use Proofs (Invoices, Brochures, Website Screenshots, Domain Registration) if claiming prior use',
+                            'MSME Udyam Certificate or DPIIT Startup India Certificate (for 50% Government Fee Concession)'
+                        ]
+                    }
+                ],
                 statute: 'Trade Marks Act 1999 & Trade Marks Rules 2017.'
             }
         ]

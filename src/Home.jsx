@@ -180,7 +180,7 @@ const MAX_DOCS = 4;
 function ServiceExplorer() {
   const [id, setId] = useState(appServices[0].id);
   const s = appServices.find((x) => x.id === id);
-  const docs = [...new Set(s.subservices.flatMap((sub) => sub.docs))];
+  const docs = [...new Set(s.subservices.flatMap((sub) => sub.docs.flatMap((d) => (typeof d === "string" ? d : d.items))))];
   const label = "mb-3 text-sm font-bold text-green-400";
   return (
     <div className="grid gap-6 lg:grid-cols-2">

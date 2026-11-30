@@ -5,6 +5,7 @@ import { Home } from "./Home";
 import { AboutPage, ContactPage } from "./company";
 import { CalculatorPage, ServicePage, TdsPage } from "./pages";
 import { EMAIL, PHONE, TEL, mailForm } from "./ui";
+import brandMark from "./assets/onetaxpayroll-mark.png";
 
 const NAV = [
   ["#/services", "Services"],
@@ -28,12 +29,8 @@ const useHash = () => useSyncExternalStore(subscribe, () => location.hash || "#/
 function Logo() {
   return (
     <a href="#/" className="group flex items-center gap-2.5">
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-green-500 bg-green-50 p-1 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-12">
-        <svg viewBox="0 0 100 100" className="h-full w-full text-green-500" aria-hidden="true">
-          <ellipse cx="50" cy="50" rx="46" ry="36" fill="none" stroke="currentColor" strokeWidth="7" />
-          <path d="M 20 40 Q 50 25 80 32 L 75 65 Q 45 58 15 68 Z" fill="#fff" />
-          <text x="50" y="54" fontFamily="Arial, sans-serif" fontWeight="bold" fontSize="24" fill="#15803d" textAnchor="middle">₹</text>
-        </svg>
+      <span className="grid h-11 w-11 shrink-0 place-items-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-12">
+        <img src={brandMark} alt="" width="88" height="88" className="h-full w-full object-contain" />
       </span>
       <span>
         <span className="font-display block text-2xl leading-none font-extrabold tracking-tight text-white">

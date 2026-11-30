@@ -6,6 +6,16 @@ import { Breadcrumb, Eyebrow, Reveal, TaxBars, wrap } from "./ui";
 
 /* ---------- Service detail ---------- */
 
+function Tick() {
+  return (
+    <span aria-hidden="true" className="grid h-[1lh] shrink-0 place-items-center">
+      <span className="grid h-3.5 w-3.5 translate-y-px place-items-center rounded-full bg-green-500 text-white">
+        <i className="fa-solid fa-check text-[7px]" />
+      </span>
+    </span>
+  );
+}
+
 function InfoBlocks({ blocks }) {
   return blocks.map((block) => (
     <section key={block.title} className="mt-8">
@@ -76,14 +86,14 @@ export function ServicePage({ service, onQuote, onConsult }) {
                 <ul className="space-y-2 text-sm font-semibold">
                   {sub.docs.map((doc) => (
                     <li key={doc.title ?? doc} className="flex items-start gap-2">
-                      <i className="fa-solid fa-circle-check mt-0.5 text-green-500" />
+                      <Tick />
                       {typeof doc === "string" ? doc : (
                         <div>
                           <span className="font-bold">{doc.title}</span>
                           <ul className="mt-2 space-y-2">
                             {doc.items.map((item) => (
                               <li key={item} className="flex items-start gap-2">
-                                <i className="fa-solid fa-circle-check mt-0.5 shrink-0 text-green-500" aria-hidden="true" />
+                                <Tick />
                                 {item}
                               </li>
                             ))}

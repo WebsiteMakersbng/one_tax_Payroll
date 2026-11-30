@@ -3,21 +3,19 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "description": "OneTaxPayroll marketing site: PHP server-rendered pages with a compiled Tailwind stylesheet.",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "test": "node --test src/"
-  },
-  "dependencies": {
-    "motion": "^14.12.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "dev": "concurrently -k -n serve,css \"php -S localhost:8000 index.php\" \"tailwindcss -i src/app.css -o assets/app.css --watch\"",
+    "serve": "php -S localhost:8000 index.php",
+    "build:css": "tailwindcss -i src/app.css -o assets/app.css --minify",
+    "test": "php tests/run.php && node --test tests/"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "@vitejs/plugin-react": "^6.3.0",
-    "tailwindcss": "^4.3.5",
-    "vite": "^8.3.7"
+    "@tailwindcss/cli": "^4.3.5",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true
   }
 }

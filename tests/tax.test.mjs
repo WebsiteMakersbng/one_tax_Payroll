@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { computeTax } from "./tax.js";
+import { computeTax } from "../assets/tax.js";
 
 const round = ({ newTax, oldTax }) => [Math.round(newTax), Math.round(oldTax)];
 

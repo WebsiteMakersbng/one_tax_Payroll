@@ -1,0 +1,530 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
+  --color-navy-50: #f2f6fc;
+  --color-navy-100: #e1e9f6;
+  --color-navy-200: #c3d3ec;
+  --color-navy-300: #94add8;
+  --color-navy-500: #47649f;
+  --color-navy-600: #2b4a8c;
+  --color-navy-700: #1b3670;
+  --color-navy-800: #122859;
+  --color-navy-900: #0b1b3f;
+  --color-navy-950: #071230;
+}
+
+@source "../views/**/*.php";
+@source "../index.php";
+
+html {
+  scroll-behavior: smooth;
+  interpolate-size: allow-keywords;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  /* Inter runs wide at heading sizes */
+  letter-spacing: -0.025em;
+}
+body {
+  background: #fff;
+  color: var(--color-navy-900);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--color-green-500);
+  color: #fff;
+}
+:focus-visible {
+  outline: 3px solid var(--color-green-500);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* Chunky "press-down" pills: the shadow is the button's side, hovering lifts it, pressing hides it */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    overflow: hidden;
+    padding: 0.85rem 1.6rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s, border-color 0.2s;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+  }
+  .btn-green {
+    background: linear-gradient(var(--color-green-300), var(--color-green-500));
+    color: var(--color-navy-950);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 4px 0 var(--color-green-700), 0 14px 28px -10px rgb(34 197 94 / 0.7);
+  }
+  .btn-green:hover {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 6px 0 var(--color-green-700), 0 20px 32px -10px rgb(34 197 94 / 0.8);
+  }
+  /* a strip of light crosses the green button on hover */
+  .btn-green::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 0.6s;
+  }
+  .btn-green:hover::after {
+    transform: translateX(120%);
+  }
+  /* the hero's ₹ coin, riding in the quote button: it flips on hover */
+  .btn-coin {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-left: -0.6rem;
+    border-radius: 999px;
+    background: var(--color-navy-950);
+    color: var(--color-green-400);
+    font-size: 0.95rem;
+    font-weight: 800;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .btn:hover .btn-coin {
+    transform: rotateY(360deg);
+  }
+  /* for navy backgrounds only */
+  .btn-ghost {
+    background: rgb(255 255 255 / 0.06);
+    color: #fff;
+    border: 1.5px solid rgb(255 255 255 / 0.3);
+    box-shadow: 0 4px 0 rgb(255 255 255 / 0.12);
+    backdrop-filter: blur(8px);
+  }
+  .btn-ghost:hover {
+    background: rgb(255 255 255 / 0.14);
+    border-color: rgb(255 255 255 / 0.7);
+  }
+  .btn-white {
+    background: #fff;
+    color: var(--color-navy-700);
+    border: 2px solid var(--color-navy-100);
+    box-shadow: 0 4px 0 var(--color-navy-100);
+  }
+  .btn-navy {
+    background: var(--color-navy-800);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--color-navy-950);
+  }
+  .h2 {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .card {
+    background: #fff;
+    border: 2px solid var(--color-navy-100);
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 0 var(--color-navy-100);
+  }
+  /* a .card tinted from its own --c colour */
+  .reason {
+    border: 2px solid color-mix(in srgb, var(--c) 22%, #fff);
+    border-radius: 1.5rem;
+    background: linear-gradient(165deg, #fff 30%, color-mix(in srgb, var(--c) 14%, #fff));
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 22%, #fff);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: var(--color-green-50);
+    border: 2px solid var(--color-green-200);
+    color: var(--color-green-700);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .field {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.9rem;
+    border: 2px solid var(--color-navy-100);
+    background: var(--color-navy-50);
+    font-weight: 700;
+    color: var(--color-navy-900);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-green-500);
+    background: #fff;
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--color-navy-700);
+  }
+  /* replicated from the inline style the React version applied to navy panels */
+  .dots {
+    background-image: radial-gradient(rgb(255 255 255 / 0.08) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+}
+
+/* FAQ rows open smoothly where the browser supports it, and snap open elsewhere */
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 70s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* dashes travel along a path towards its end */
+.flow {
+  animation: flow 1s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+dialog[open] {
+  animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+  }
+}
+
+/* ---------- Motion replacements: the React build used motion/react for these ---------- */
+
+/* hero headline underlines: each date gets struck in on load */
+.draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw 0.35s ease-out forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.6s ease-out both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* scroll-triggered reveal; app.js adds .is-visible via IntersectionObserver.
+   Hidden only once .js is on <html>, so a script failure can never blank the page. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* staggered slide-in for proof rows */
+.js .rise {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.4s, transform 0.4s;
+  transition-delay: calc(var(--i, 0) * 0.15s);
+}
+.js .rise.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* the tick that stamps onto the checklist: it settles in with the card, never hides */
+.check-in {
+  display: inline-block;
+  transform: scale(1);
+}
+
+/* service explorer tabs + panel cross-fade */
+.svc-tab {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 1rem;
+  border: 2px solid var(--color-navy-100);
+  background: #fff;
+  color: var(--color-navy-700);
+  box-shadow: 0 3px 0 var(--color-navy-100);
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  text-align: left;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.svc-tab:hover {
+  border-color: var(--color-green-400);
+}
+.svc-tab.is-active {
+  border-color: transparent;
+  background: var(--color-navy-900);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--color-navy-950);
+}
+.svc-tab-icon {
+  display: grid;
+  height: 2.5rem;
+  width: 2.5rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: var(--color-green-50);
+  color: var(--color-green-600);
+  transition: background-color 0.2s, color 0.2s;
+}
+.svc-tab.is-active .svc-tab-icon {
+  background: var(--color-green-400);
+  color: var(--color-navy-950);
+}
+.svc-panel {
+  display: none;
+}
+.svc-panel.is-active {
+  display: block;
+  animation: fade-in 0.15s ease-out both;
+}
+
+/* month dial: the "On time" stamp lands after the tick */
+.pop-badge {
+  display: inline-block;
+  animation: pop-badge 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: 0.9s;
+}
+@keyframes pop-badge {
+  from {
+    opacity: 0;
+    transform: scale(2) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+/* ---------- Mascot: one 5.5s loop, mirroring the Motion timeline ---------- */
+
+.mascot .mascot-shadow {
+  animation: shadow 5.5s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes shadow {
+  0%, 10%, 24% { transform: scaleX(1); }
+  30% { transform: scaleX(1.08); }
+  40% { transform: scaleX(0.6); }
+  52% { transform: scaleX(1.08); }
+  62% { transform: scaleX(0.9); }
+  72%, 100% { transform: scaleX(1); }
+}
+
+.mascot .mascot-body {
+  transform-origin: 120px 250px;
+  animation: jump 5.5s ease-in-out infinite;
+}
+@keyframes jump {
+  0%, 10% { transform: translateY(0) scale(1, 1); }
+  13% { transform: translateY(6px) scale(1.07, 0.9); }
+  18% { transform: translateY(-44px) scale(0.96, 1.06); }
+  30% { transform: translateY(0) scale(1.07, 0.9); }
+  37% { transform: translateY(-10px) scale(0.99, 1.03); }
+  50%, 100% { transform: translateY(0) scale(1, 1); }
+}
+
+.mascot .mascot-bob {
+  animation: bob 1.4s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.mascot .mascot-arm-l {
+  transform-origin: 62px 132px;
+  animation: arm-l 5.5s ease-in-out infinite;
+}
+@keyframes arm-l {
+  0%, 18% { transform: rotate(-75deg); }
+  60% { transform: rotate(20deg); }
+  70% { transform: rotate(-10deg); }
+  82% { transform: rotate(20deg); }
+  100% { transform: rotate(-75deg); }
+}
+.mascot .mascot-arm-r {
+  transform-origin: 178px 132px;
+  animation: arm-r 5.5s ease-in-out infinite;
+}
+@keyframes arm-r {
+  0% { transform: rotate(75deg); }
+  18%, 60% { transform: rotate(0deg); }
+  70% { transform: rotate(-20deg); }
+  82% { transform: rotate(10deg); }
+  100% { transform: rotate(75deg); }
+}
+
+.mascot .mascot-eyes {
+  animation: blink 3.4s ease-in-out infinite;
+}
+@keyframes blink {
+  0%, 26% { transform: scaleY(1); }
+  28% { transform: scaleY(0.1); }
+  30%, 100% { transform: scaleY(1); }
+}
+
+.mascot .mascot-pupils {
+  animation: pupils 5.5s ease-in-out infinite;
+}
+@keyframes pupils {
+  0%, 10% { transform: translate(0, 0); }
+  18%, 58% { transform: translate(5px, -5px); }
+  66%, 100% { transform: translate(0, 0); }
+}
+
+.mascot .mascot-smile {
+  animation: smile 5.5s ease-out infinite;
+}
+@keyframes smile {
+  0%, 62% { opacity: 1; }
+  66%, 90% { opacity: 0; }
+  94%, 100% { opacity: 1; }
+}
+.mascot .mascot-mouth {
+  opacity: 0;
+  animation: mouth 5.5s ease-out infinite;
+}
+@keyframes mouth {
+  0%, 62% { opacity: 0; }
+  66%, 90% { opacity: 1; }
+  94%, 100% { opacity: 0; }
+}
+
+.mascot .mascot-bubble-ride {
+  animation: jump 5.5s ease-in-out infinite;
+}
+.mascot .mascot-bubble {
+  transform-origin: 202px 84px;
+  transform: scale(0);
+  animation: bubble 5.5s ease-in-out infinite;
+}
+@keyframes bubble {
+  0%, 10% { transform: scale(0); }
+  16% { transform: scale(1.15); }
+  20% { transform: scale(1); }
+  56% { transform: scale(1); }
+  60% { transform: scale(1.25); }
+  64%, 92% { transform: scale(1); }
+  100% { transform: scale(0); }
+}
+
+.mascot .mascot-question {
+  animation: question 5.5s ease-out infinite;
+}
+@keyframes question {
+  0%, 57% { opacity: 1; }
+  60%, 99% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.mascot .mascot-tick {
+  opacity: 0;
+  animation: tick 5.5s ease-out infinite;
+}
+@keyframes tick {
+  0%, 60% { opacity: 0; }
+  66%, 99% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  dialog[open],
+  .flow,
+  .marquee,
+  .draw,
+  .fade-in,
+  .pop-badge,
+  .mascot * {
+    animation: none;
+  }
+  .draw {
+    stroke-dashoffset: 0;
+  }
+  .js .reveal,
+  .js .rise {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .check-in {
+    transform: scale(1);
+    transition: none;
+  }
+
+  /* stills: the bubble is visible, the pupils are looking at it, arms up */
+  .mascot .mascot-bubble {
+    transform: scale(1);
+  }
+  .mascot .mascot-pupils {
+    transform: translate(5px, -5px);
+  }
+  .mascot .mascot-arm-r {
+    transform: rotate(75deg);
+  }
+  .mascot .mascot-arm-l {
+    transform: rotate(-75deg);
+  }
+  .btn,
+  .btn-coin,
+  .btn-green::after {
+    transition: none;
+  }
+  .btn-green::after {
+    display: none;
+  }
+}

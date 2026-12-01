@@ -28,7 +28,7 @@ $description = 'OneTaxPayroll manages payroll, GST e-invoicing, TDS/TCS filings 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="<?= asset('app.css') ?>" />
+    <link rel="stylesheet" href="<?= asset('app.css') ?>?v=<?= filemtime(APP_ROOT . '/assets/app.css') ?>" />
     <script>document.documentElement.className += " js";</script>
   </head>
   <body class="page-<?= h(page_key()) ?>" data-page="<?= h(page_key()) ?>">
@@ -41,6 +41,6 @@ $description = 'OneTaxPayroll manages payroll, GST e-invoicing, TDS/TCS filings 
     <?php partial('footer'); ?>
     <?php partial('modals'); ?>
 
-    <script type="module" src="<?= asset('app.js') ?>"></script>
+    <script type="module" src="<?= asset('app.js') ?>?v=<?= filemtime(APP_ROOT . '/assets/app.js') ?>"></script>
   </body>
 </html>

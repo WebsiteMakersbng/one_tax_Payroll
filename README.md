@@ -6,7 +6,7 @@ Plain PHP with server-rendered pages, one compiled Tailwind stylesheet and a sma
 
 ## Requirements
 
-- PHP 8.1+ (no extensions beyond the defaults)
+- PHP 8.1+ with the OpenSSL extension enabled
 - Node 18+ only if you want to rebuild the stylesheet
 
 ## Run it
@@ -67,5 +67,16 @@ Unknown routes return a proper `404` with the branded page.
 - Motion/CSS-in-JS animations are now CSS keyframes (`draw`, `reveal`, `mascot`, `pop-badge`). Everything honours `prefers-reduced-motion`.
 - The canvas backdrops (`silk`, `swell`, `links`) were ported verbatim into `assets/app.js`.
 - The tax calculator exists twice by design: PHP renders the first paint, `assets/app.js` keeps it live as you type. `tests/` covers both.
-- Forms have no backend. They open the visitor's mail app with the details filled in, same as before. Point `data-mail-form` at an endpoint when one exists.
+- Contact, quote and consultation forms submit to the PHP `/api/contact` endpoint. The server validates each submission and sends it through authenticated SMTP; sender and recipient are both `support@onetaxpayroll.com`.
+- Configure these variables in the PHP hosting runtime, never in frontend code or a tracked file:
+
+  | Variable | Value |
+  | --- | --- |
+  | `SMTP_HOST` | `smtp.hostinger.com` |
+  | `SMTP_PORT` | `465` for implicit SSL, or `587` when using STARTTLS |
+  | `SMTP_ENCRYPTION` | `ssl` for port 465, or `tls` for port 587 |
+  | `SMTP_USERNAME` (`SMTP_USER` also accepted) | `support@onetaxpayroll.com` |
+  | `SMTP_PASSWORD` (`SMTP_PASS` also accepted) | The rotated mailbox password |
+
+  Port 465 with SSL is the default. Existing server environment variables take precedence. If Hostinger does not inject PHP environment variables, the endpoint can load these settings from a private `.env` file placed one directory above `public_html` (the domain root), outside the website document root. Do not put that file in the repository or inside `public_html`; quote the password value if it contains special characters.
 - Content lives in `src/data.php` and `src/content.php`, so copy and services are edit-and-reload.

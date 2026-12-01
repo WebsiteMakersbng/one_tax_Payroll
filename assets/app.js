@@ -274,16 +274,53 @@ function startCalculator(root) {
   inputs.forEach((i) => i.addEventListener("input", apply));
 }
 
-/* ---------- Forms: open the visitor's mail app with the details filled in ---------- */
+/* ---------- Forms: send submissions through the server-side mail endpoint ---------- */
 
 function startMailForms() {
   document.querySelectorAll("[data-mail-form]").forEach((form) => {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const body = [...new FormData(form)].map(([k, v]) => `${k}: ${v}`).join("\n");
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(form.dataset.mailForm)}&body=${encodeURIComponent(body)}`;
-      const dialog = form.closest("dialog");
-      if (dialog) dialog.close();
+      const status = form.querySelector("[data-form-status]");
+      const button = form.querySelector('button[type="submit"]');
+      if (!status || !button || button.disabled) return;
+
+      const fields = {};
+      for (const [key, value] of new FormData(form)) {
+        if (Object.hasOwn(fields, key)) {
+          fields[key] = Array.isArray(fields[key]) ? [...fields[key], value] : [fields[key], value];
+        } else {
+          fields[key] = value;
+        }
+      }
+
+      const originalLabel = button.textContent;
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      button.textContent = "Sending...";
+      status.className = "text-sm text-navy-500";
+      status.textContent = "Sending your message...";
+
+      try {
+        const response = await fetch(form.dataset.mailEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ form: form.dataset.mailForm, fields }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.message || "We couldn't send your message. Please try again.");
+        if (typeof result.message !== "string") throw new Error("We couldn't confirm that your message was sent. Please try again.");
+
+        status.className = "text-sm font-semibold text-green-700";
+        status.textContent = result.message;
+        form.reset();
+      } catch (error) {
+        status.className = "text-sm font-semibold text-red-700";
+        status.textContent = error instanceof Error ? error.message : "We couldn't send your message. Please try again.";
+      } finally {
+        button.disabled = false;
+        button.removeAttribute("aria-busy");
+        button.textContent = originalLabel;
+      }
     });
   });
 }

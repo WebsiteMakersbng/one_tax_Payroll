@@ -32,6 +32,12 @@ $GLOBALS['content'] = $content;
 
 define('APP_ROOT', __DIR__);
 
+if (PATH === '/api/contact') {
+    require APP_ROOT . '/src/smtp.php';
+    require APP_ROOT . '/src/contact.php';
+    handle_contact_request();
+}
+
 $parts = array_values(array_filter(explode('/', PATH), static fn ($p) => $p !== ''));
 $page = $parts[0] ?? 'home';
 $slug = $parts[1] ?? null;

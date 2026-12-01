@@ -9,7 +9,7 @@ declare(strict_types=1);
     </button>
     <h3 id="modal-quote-title" class="flex items-center gap-2 pr-8 text-2xl font-extrabold"><i class="fa-solid fa-file-invoice-dollar text-green-500" aria-hidden="true"></i> Request a retainer quote</h3>
     <p class="mt-1 mb-5 text-sm text-navy-500">Tell us your headcount and the services you need.</p>
-    <form data-mail-form="Retainership quote request" class="space-y-4">
+    <form data-mail-form="Retainership quote request" data-mail-endpoint="<?= url('/api/contact') ?>" class="space-y-4">
       <label class="block"><span class="label">Company / Entity Name *</span>
         <input name="Company" required placeholder="e.g. Acme Digital Solutions Pvt Ltd" class="field" /></label>
       <div class="grid gap-3 sm:grid-cols-2">
@@ -29,6 +29,7 @@ declare(strict_types=1);
         </div>
       </fieldset>
       <button class="btn btn-green w-full" type="submit">Request quote</button>
+      <p class="text-sm text-navy-500" data-form-status role="status" aria-live="polite"></p>
     </form>
   </div>
 </dialog>
@@ -40,7 +41,7 @@ declare(strict_types=1);
     </button>
     <h3 id="modal-consult-title" class="flex items-center gap-2 pr-8 text-2xl font-extrabold"><i class="fa-solid fa-user-tie text-green-500" aria-hidden="true"></i> Book a CA consultation</h3>
     <p class="mt-1 mb-5 text-sm text-navy-500">A 1-on-1 session with senior Chartered Accountants & Compliance Officers.</p>
-    <form data-mail-form="CA consultation request" class="space-y-4">
+    <form data-mail-form="CA consultation request" data-mail-endpoint="<?= url('/api/contact') ?>" class="space-y-4">
       <label class="block"><span class="label">Your Full Name *</span>
         <input name="Name" required placeholder="John Doe" class="field" /></label>
       <label class="block"><span class="label">Official Work Email *</span>
@@ -48,6 +49,7 @@ declare(strict_types=1);
       <label class="block"><span class="label">Consultation Date & Time *</span>
         <input name="Preferred slot" type="datetime-local" required class="field" /></label>
       <button class="btn btn-green w-full" type="submit">Request consultation</button>
+      <p class="text-sm text-navy-500" data-form-status role="status" aria-live="polite"></p>
     </form>
   </div>
 </dialog>

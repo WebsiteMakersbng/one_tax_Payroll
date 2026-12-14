@@ -9,14 +9,8 @@ $hover = 'transition hover:text-green-400';
 <footer class="bg-navy-950 text-navy-200">
   <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-[1.3fr_2fr_1fr_1fr]">
     <div>
-      <a href="<?= url('/') ?>" class="group flex items-center gap-2.5">
-        <span class="grid h-11 w-11 shrink-0 place-items-center">
-          <img src="<?= asset('logo.png') ?>" alt="" width="88" height="88" class="h-full w-full object-contain" />
-        </span>
-        <span>
-          <span class="font-display block text-2xl leading-none font-extrabold tracking-tight text-white">One<span class="text-green-400">Tax</span>Payroll</span>
-          <span class="mt-1 block text-[11px] font-bold text-green-400">Your Business. Our Compliance</span>
-        </span>
+      <a href="<?= url('/') ?>" class="block w-fit max-w-full">
+        <img src="<?= asset('onetaxpayroll-logo.jpg') ?>" alt="OneTaxPayroll. Your Business. Our Compliance." width="1600" height="367" class="h-auto w-48 max-w-full" />
       </a>
       <p class="mt-4 max-w-xs text-sm leading-relaxed">Payroll, invoicing and Income Tax Act 2025 compliance for Tax Year 2026-27.</p>
     </div>

@@ -23,7 +23,7 @@ $description = 'OneTaxPayroll manages payroll, GST e-invoicing, TDS/TCS filings 
     <title><?= h($pageTitle) ?></title>
     <meta name="description" content="<?= h($description) ?>" />
     <meta name="theme-color" content="#0b1b3f" />
-    <link rel="icon" type="image/png" href="<?= asset('favicon.png') ?>" />
+    <link rel="icon" type="image/png" sizes="344x344" href="<?= asset('onetaxpayroll-icon.png') ?>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&display=swap" rel="stylesheet" />

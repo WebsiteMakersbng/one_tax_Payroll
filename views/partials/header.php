@@ -5,7 +5,7 @@ declare(strict_types=1);
 <header class="sticky top-0 z-40 bg-navy-900">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
     <a href="<?= url('/') ?>" class="min-w-0">
-      <img src="<?= asset('onetaxpayroll-logo.jpg') ?>" alt="OneTaxPayroll. Your Business. Our Compliance." width="1600" height="367" class="h-auto w-48 max-w-full" />
+      <img src="<?= asset('onetaxpayroll-logo.png') ?>" alt="OneTaxPayroll. Your Business. Our Compliance." width="1600" height="367" class="h-auto w-48 max-w-full" />
     </a>
 
     <nav class="hidden items-center lg:flex">
